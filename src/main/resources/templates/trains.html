@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Trains - Namo Travels</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="container header-nav">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                <span class="logo-text">Namo Travels</span>
+            </a>
+            
+            <div class="desktop-nav">
+    <a href="/index" class="nav-link"><span class="material-icons">home</span>Home</a>
+    <a href="/hotels" class="nav-link"><span class="material-icons">hotel</span>Hotels</a>
+    <a href="/packages" class="nav-link"><span class="material-icons">card_giftcard</span>Packages</a>
+    <a href="/trains" class="nav-link"><span class="material-icons">train</span>Trains</a>
+</div>
+           
+            <div class="header-actions">
+    
+    <div sec:authorize="!isAuthenticated()">
+        <a href="/login" class="login-btn">Login</a>
+        <a href="/signup" class="signup-btn">Sign Up</a>
+    </div>
+
+    <div sec:authorize="isAuthenticated()" style="display: flex; align-items: center; gap: 1.5rem;">
+        <span style="color: var(--gray-700); font-weight: 500;">
+            Welcome, <span sec:authentication="name" style="font-weight: 700;"></span>
+        </span>
+        
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="signup-btn">Logout</button>
+        </form>
+    </div>
+
+</div>
+            <button id="mobile-menu-button" class="mobile-menu-button"><span class="material-icons">menu</span></button>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="index.html" class="nav-link">Home</a><a href="flights.html" class="nav-link">Flights</a><a href="hotels.html" class="nav-link">Hotels</a><a href="packages.html" class="nav-link">Packages</a><a href="trains.html" class="nav-link">Trains</a><hr><a href="#">Login</a><a href="#">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-gradient">
+            <div class="container hero-content">
+                <h1 class="hero-title">Search for Trains</h1>
+                <form id="train-search-form" class="search-form">
+                     <div class="search-grid search-grid-5-cols">
+                        <div>
+                            <label for="from-station">From Station</label>
+                            <input type="text" id="from-station" placeholder="e.g., New Delhi (NDLS)" required>
+                        </div>
+                        <div>
+                            <label for="to-station">To Station</label>
+                            <input type="text" id="to-station" placeholder="e.g., Mumbai Central (BCT)" required>
+                        </div>
+                        <div>
+                            <label for="journey-date">Journey Date</label>
+                            <input type="date" id="journey-date" required>
+                        </div>
+                         <div>
+                            <label for="train-passengers">Passengers</label>
+                            <input type="number" id="train-passengers" value="1" min="1">
+                        </div>
+                        <button type="submit" class="search-button">
+                            <span class="material-icons">search</span> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Available Trains</h2>
+                <div id="trains-list" class="card-grid">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+             <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo-link"><svg class="logo-icon" style="color: var(--teal-400);" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg><span class="logo-text">Namo Travels</span></a>
+                    <p>Your trusted partner in making travel simple and memorable.</p>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="packages.html">Packages</a></li><li><a href="trains.html">Trains</a></li></ul>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Contact Us</h3>
+                    <ul class="footer-links"><li style="display: flex; align-items: center; gap: 0.5rem;"><span class="material-icons">email</span> support@namotravels.com</li><li style="display: flex; align-items: center; gap: 0.5rem;"><span class="material-icons">call</span> +91 98765 43210</li></ul>
+                </div>
+                 <div>
+                    <h3 class="footer-heading">Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg></a>
+                        <a href="#"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.058 1.644-.07 4.85-.07M12 0C8.74 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.74 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.74 24 12 24s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98C23.986 15.667 24 15.26 24 12s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Namo Travels. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification">
+        <p id="notification-message"></p>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/trains.js"></script>
+</body>
+</html>

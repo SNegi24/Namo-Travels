@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header class="header" th:fragment="header">
+    <nav class="container header-nav">
+        <a href="/index" class="logo-link">
+            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span class="logo-text">Namo Travels</span>
+        </a>
+
+        <div class="desktop-nav">
+            <a href="/index" class="nav-link"><span class="material-icons">home</span>Home</a>
+            <a href="/packages" class="nav-link"><span class="material-icons">card_giftcard</span>Packages</a>
+            <a href="/hotels" class="nav-link"><span class="material-icons">hotel</span>Hotels</a>
+            <a href="/trains" class="nav-link"><span class="material-icons">train</span>Trains</a>
+        </div>
+
+        <div class="header-actions">
+            <!-- Shows if user is NOT logged in -->
+            <div sec:authorize="!isAuthenticated()">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/signup" class="signup-btn">Sign Up</a>
+            </div>
+
+            <!-- Shows if user IS logged in -->
+            <div sec:authorize="isAuthenticated()" style="display: flex; align-items: center; gap: 1.5rem;">
+                <a href="/my-account" class="nav-link">
+                    <span class="material-icons">account_circle</span>
+                    My Account
+                </a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="signup-btn" style="background-color: var(--gray-600);">Logout</button>
+                </form>
+            </div>
+        </div>
+        
+        <button id="mobile-menu-button" class="mobile-menu-button">
+            <span class="material-icons">menu</span>
+        </button>
+    </nav>
+</header>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Namo Travels</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Re-usable Header -->
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main>
+        <div class="container" style="padding-top: 2rem;">
+            <div class="main-header">
+                <h1 class="main-title">My Bookings</h1>
+                <p class="section-subtitle">Here are all the adventures you've planned with us.</p>
+            </div>
+
+            <!-- Show if there are no bookings -->
+            <div th:if="${#lists.isEmpty(bookings)}" class="no-bookings-message">
+                <i class="material-icons">luggage</i>
+                <h2>You haven't booked any trips yet.</h2>
+                <p>When you do, your bookings will appear here.</p>
+                <a href="/packages" class="search-button" style="display: inline-block; width: auto;">Explore Packages</a>
+            </div>
+
+            <!-- Show if there are bookings -->
+            <div th:if="${!#lists.isEmpty(bookings)}" class="bookings-grid">
+                <!-- Loop through each booking -->
+                <div th:each="booking : ${bookings}" class="booking-card">
+                    <img th:src="@{${booking.packageDetails.imageUrl}}" alt="Package Image" class="booking-card-image">
+                    <div class="booking-card-content">
+                        <h3 th:text="${booking.packageDetails.title}">Package Title</h3>
+                        <p class="booking-detail">
+                            <i class="material-icons">event</i>
+                            Travel Date: <span th:text="${#temporals.format(booking.bookingDetails.travelDate, 'dd-MMM-yyyy')}">01-Jan-2025</span>
+                        </p>
+                        <p class="booking-detail">
+                            <i class="material-icons">people</i>
+                            Travelers: <span th:text="${booking.bookingDetails.numTravelers}">2</span>
+                        </p>
+                        <p class="booking-detail">
+                            <i class="material-icons">bookmark</i>
+                            Booking ID: <span th:text="${booking.bookingDetails.id}">12345</span>
+                        </p>
+                        <div class="booking-card-footer">
+                            <span class="booking-status" th:text="${booking.bookingDetails.status}">CONFIRMED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .no-bookings-message { text-align: center; padding: 4rem 1rem; background: white; border-radius: 0.75rem; }
+        .no-bookings-message .material-icons { font-size: 4rem; color: var(--gray-400); margin-bottom: 1.5rem; }
+        .no-bookings-message h2 { font-size: 1.5rem; color: var(--gray-700); margin-bottom: 0.5rem; }
+        .no-bookings-message p { color: var(--gray-500); margin-bottom: 2rem; }
+        .bookings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .booking-card { background: white; border-radius: 0.75rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }
+        .booking-card-image { width: 100%; height: 180px; object-fit: cover; }
+        .booking-card-content { padding: 1.5rem; }
+        .booking-card-content h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .booking-detail { display: flex; align-items: center; gap: 0.75rem; color: var(--gray-600); margin-bottom: 0.75rem; }
+        .booking-detail .material-icons { font-size: 1.25rem; color: var(--teal-700); }
+        .booking-card-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); }
+        .booking-status { background-color: var(--teal-100); color: var(--teal-800); padding: 0.25rem 0.75rem; border-radius: 99px; font-weight: 600; font-size: 0.875rem; }
+    </style>
+
+</body>
+</html>
