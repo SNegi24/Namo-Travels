@@ -1,52 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Holiday Packages - Namo Travels</title>
-    
     <link rel="stylesheet" href="/css/style.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
-
-    <!-- This line includes your reusable header fragment -->
     <header th:replace="~{fragments/header :: header}"></header>
-    
     <main>
         <div class="container" style="padding-top: 2rem;">
             <div class="main-header">
                 <h1 class="main-title">Explore Our Packages</h1>
-                <p class="main-subtitle">Discover your next adventure with our curated travel packages. Unforgettable experiences await.</p>
+                <p class="main-subtitle">Discover your next adventure with our curated travel packages.</p>
             </div>
 
-            <!-- This grid will be filled by Thymeleaf using data from your database -->
-            <div id="packages-grid" class="packages-grid">
-                
-                <!-- This 'th:each' loop iterates over the 'packages' list from your HomeController -->
+            <div class="packages-grid">
                 <div th:each="pkg : ${packages}" class="package-card fade-in">
                     <div class="package-card-image-wrapper">
-                        <!-- Displays the image from the 'imageUrl' field in your database -->
-                        <img th:src="@{${pkg.imageUrl}}" th:alt="${pkg.title}" class="package-card-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/ffffff?text=Image+Not+Found';">
+                        <img th:src="@{${pkg.imageUrl}}" th:alt="${pkg.name}" class="package-card-image">
+                        
+                        <div class="package-card-duration" th:text="${pkg.duration}">Duration</div>
                     </div>
                     <div class="package-card-content">
-                        <h3 class="package-card-title" th:text="${pkg.title}">Package Title</h3>
-                        <p class="package-card-destination"><i class="fas fa-map-marker-alt"></i> <span th:text="${pkg.destination}">Destination</span></p>
-                        
-                        <!-- Displays the description from the 'description' field in your database -->
-                        <p class="package-card-description" th:text="${pkg.description}">A brief description of the package and what makes it special.</p>
-                        
+                        <h3 class="package-card-title" th:text="${pkg.name}">Package Name</h3>
+                        <p class="package-card-destination"><i class="fas fa-map-marker-alt"></i> <span th:text="${pkg.category}">Category</span></p>
+                        <p class="package-card-description" th:text="${pkg.description}">Description of the package.</p>
                         <div class="package-card-divider"></div>
-
                         <div class="package-card-footer">
                             <p class="package-card-price" th:text="'₹' + ${#numbers.formatDecimal(pkg.price, 0, 'COMMA', 0, 'POINT')}">₹Price</p>
-                            <!-- This link correctly points to the booking page for each specific package -->
                             <a th:href="@{/booking(packageId=${pkg.id})}" class="package-card-button">Book Now</a>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </main>

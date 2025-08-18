@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- DATA ---
+   
     const packagesData = [
         { id: 1, title: "Himalayan Serenity Trek", destination: "Himalayas, India", duration: 8, price: 75000, image: "images/himachal.jpg", description: "Experience the breathtaking beauty of the Himalayas with our guided trek.", includes: ['Flights', 'Hotel', 'Meals', 'Guide'] },
         { id: 2, title: "Romantic Paris Getaway", destination: "Paris, France", duration: 5, price: 120000, image: "images/paris.jpg", description: "Explore the city of love, from the Eiffel Tower to the charming streets of Montmartre.", includes: ['Flights', 'Hotel', 'Tours'] },
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 8, title: "Andaman Island Hopping", destination: "Andaman Islands, India", duration: 8, price: 85000, image: "images/andaman_nicobar.jpg", description: "Dive into crystal clear waters, explore coral reefs, and relax on pristine white-sand beaches.", includes: ['Flights', 'Hotel', 'Ferry', 'Snorkeling'] },
     ];
 
-    // --- ELEMENTS ---
+   
     const packagesGrid = document.getElementById('packages-grid');
     const destinationSearch = document.getElementById('destination-search');
     const durationFilter = document.getElementById('duration-filter');
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const resetFiltersBtn = document.getElementById('reset-filters');
     const noResultsMessage = document.getElementById('no-results');
 
-    // --- FUNCTIONS ---
+   
     function getInclusionIcons(includes) {
         let iconsHtml = '';
         const iconMap = { 'flights': 'fa-plane', 'hotel': 'fa-hotel', 'meals': 'fa-utensils', 'guide': 'fa-user-check', 'tours': 'fa-camera', 'houseboat': 'fa-ship', 'transfers': 'fa-car', 'breakfast': 'fa-mug-saucer', 'metro pass': 'fa-train-subway', 'ferry': 'fa-ferry', 'snorkeling': 'fa-person-swimming', 'sightseeing': 'fa-binoculars' };
@@ -93,12 +93,12 @@ document.addEventListener('DOMContentLoaded', () => {
         filterPackages();
     }
 
-    // --- EVENT LISTENERS ---
+   
     if (destinationSearch) destinationSearch.addEventListener('keyup', filterPackages);
     if (durationFilter) durationFilter.addEventListener('change', filterPackages);
     if (priceFilter) priceFilter.addEventListener('change', filterPackages);
     if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetPackageFilters);
 
-    // --- INITIALIZATION ---
+ 
     renderPackages(packagesData);
 });

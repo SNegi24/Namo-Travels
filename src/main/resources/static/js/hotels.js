@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- DATA ---
+ 
     const hotelsData = [
         { name: "The Grand Palace", location: "Mumbai", rating: 5, price: "7,200", image: 'apartment' },
         { name: "Seaside Retreat", location: "Goa", rating: 4, price: "4,800", image: 'apartment' },
@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: "Lakeview Serenity", location: "Udaipur", rating: 4, price: "6,200", image: 'apartment' },
     ];
 
-    // --- ELEMENTS ---
+    
     const hotelsList = document.getElementById('hotels-list');
     const hotelSearchForm = document.getElementById('hotel-search-form');
 
-    // --- FUNCTIONS ---
+   
     function renderHotels(data = hotelsData) {
         if (!hotelsList) return;
         hotelsList.innerHTML = '';
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- EVENT LISTENERS ---
+    
     if (hotelSearchForm) {
         hotelSearchForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -56,6 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- INITIALIZATION ---
+  
     renderHotels();
 });

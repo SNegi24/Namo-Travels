@@ -9,7 +9,6 @@
 </head>
 <body>
 
-    <!-- Re-usable Header -->
     <header th:replace="~{fragments/header :: header}"></header>
 
     <main>
@@ -20,24 +19,24 @@
             </div>
 
             <div class="booking-container">
-                <!-- Package Details Section -->
                 <div class="package-summary">
                     <img th:src="@{${package.imageUrl}}" alt="Package Image" class="summary-image">
-                    <h2 th:text="${package.title}">Package Title</h2>
-                    <p th:text="${package.destination}" class="summary-destination">
-                        <i class="material-icons">location_on</i> Package Destination
+                    
+                    <h2 th:text="${package.name}">Package Name</h2>
+                    
+                    <p th:text="${package.category}" class="summary-destination">
+                        <i class="material-icons">location_on</i> Package Category
                     </p>
+                    
                     <div class="summary-price">
                         <span>Price per traveler</span>
                         <strong th:text="'₹' + ${#numbers.formatDecimal(package.price, 0, 'COMMA', 2, 'POINT')}">₹0.00</strong>
                     </div>
                 </div>
 
-                <!-- Booking Form Section -->
                 <div class="booking-form-section">
                     <h3>Enter Your Details</h3>
                     <form th:action="@{/create-booking}" method="post" class="booking-form">
-                        <!-- Hidden fields to send package and user info -->
                         <input type="hidden" name="packageId" th:value="${package.id}" />
 
                         <div class="form-group">
@@ -77,7 +76,6 @@
     </style>
 
     <script th:inline="javascript">
-        /* A simple script to calculate the total price dynamically */
         const packagePrice = /*[[${package.price}]]*/ 0;
         const numTravelersInput = document.getElementById('numTravelers');
         const totalPriceDisplay = document.getElementById('total-price-display');
@@ -89,7 +87,7 @@
         }
 
         numTravelersInput.addEventListener('input', updateTotalPrice);
-        document.addEventListener('DOMContentLoaded', updateTotalPrice); // Initial calculation
+        document.addEventListener('DOMContentLoaded', updateTotalPrice);
     </script>
 </body>
 </html>

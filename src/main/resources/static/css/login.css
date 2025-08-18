@@ -16,7 +16,7 @@ body {
         display: flex;
         justify-content: center;
         align-items: center;
-        flex-direction: column; /* Center the elements vertically */
+        flex-direction: column; 
 }
 
 #bg-video {
@@ -30,7 +30,7 @@ body {
   }
 
 .login-container {
-    background-color:rgba(255, 255, 255, 0.15);  /*rgba for transparency*/
+    background-color:rgba(255, 255, 255, 0.15);  
     backdrop-filter: blur(10px);
     width: 100%;
     max-width: 400px; 
@@ -84,7 +84,7 @@ input[type="checkbox"] {
     width: auto;
     margin-right: 5px;
 }
-/*Password link*/
+
 a {
     color: #0066cc; 
     text-decoration: none;
@@ -125,21 +125,21 @@ p a:hover {
 
 @media (max-width: 480px) {
     .login-container {
-        width: 90%; /* Makes the container take up 90% of the screen on smaller devices */
+        width: 90%; 
         padding: 20px;
     }
 
     .login-container h2 {
-        font-size: 20px; /* Smaller font size for heading on mobile */
+        font-size: 20px; 
     }
 
     .login-container p, .login-container label {
-        font-size: 12px; /* Smaller font size for text on mobile */
+        font-size: 12px; 
     }
 
     button.login {
         font-size: 14px;
-        padding: 12px; /* Adjusts padding for smaller screens */
+        padding: 12px; 
     }
 }
 

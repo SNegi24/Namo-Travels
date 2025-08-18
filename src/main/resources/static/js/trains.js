@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- DATA ---
+  
     const trainsData = [
         { name: "Rajdhani Express", from: "New Delhi", to: "Mumbai", time: "16:00 - 08:15", price: "2,500", logo: 'train' },
         { name: "Shatabdi Express", from: "New Delhi", to: "Lucknow", time: "06:15 - 12:30", price: "1,200", logo: 'train' },
@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: "Vande Bharat", from: "New Delhi", to: "Varanasi", time: "06:00 - 14:00", price: "1,800", logo: 'train' },
     ];
 
-    // --- ELEMENTS ---
+   
     const trainsList = document.getElementById('trains-list');
     const trainSearchForm = document.getElementById('train-search-form');
 
-    // --- FUNCTIONS ---
+  
     function renderTrains(data = trainsData) {
         if (!trainsList) return;
         trainsList.innerHTML = '';
@@ -36,28 +36,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <p class="card-body"><strong>Time:</strong> ${t.time}</p>
                 </div>
-                <div class="card-footer">
-                    <p class="card-price">₹${t.price}</p>
-                    <button class="card-button">Check Availability</button>
-                </div>
+				<div class="card-footer">
+				                <p class="card-price">₹${t.price}</p>
+				                <a href="/trains/booking" class="card-button">Check Availability</a>
+				            </div>
             `;
             trainsList.appendChild(card);
         });
     }
     
-    // --- EVENT LISTENERS ---
+  
 	if (trainSearchForm) {
 	    trainSearchForm.addEventListener('submit', (e) => {
-	        e.preventDefault(); // This stops the form from submitting in the default way.
-
-	        // The official URL for IRCTC's train search page
+	        e.preventDefault(); 
 	        const irctcTrainUrl = 'https://www.irctc.co.in/nget/train-search';
-	        
-	        // This line opens the external website in a new tab.
 	        window.open(irctcTrainUrl, '_blank');
 	    });
 	}
 
-    // --- INITIALIZATION ---
+ 
     renderTrains();
 });

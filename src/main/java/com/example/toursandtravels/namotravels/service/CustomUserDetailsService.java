@@ -19,11 +19,9 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        // This method finds the user by their email in your database.
         UserEntity userEntity = signupRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
-        // It then returns a User object that Spring Security understands.
         return new User(userEntity.getEmail(), userEntity.getPassword(), new ArrayList<>());
     }
 }

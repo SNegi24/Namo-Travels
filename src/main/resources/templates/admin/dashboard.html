@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container" style="padding-top: 2rem;">
+    <h1 class="main-title">Admin Dashboard</h1>
+    <a href="/admin/add-package" class="search-button" style="margin-bottom: 2rem; display: inline-block;">Add New Package</a>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background-color: var(--teal-100);">
+            <th style="padding: 1rem; text-align: left;">Title</th>
+            <th style="padding: 1rem; text-align: left;">Destination</th>
+            <th style="padding: 1rem; text-align: left;">Price</th>
+            <th style="padding: 1rem; text-align: left;">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="pkg : ${packages}" style="border-bottom: 1px solid var(--gray-200);">
+            <td style="padding: 1rem;" th:text="${pkg.title}"></td>
+            <td style="padding: 1rem;" th:text="${pkg.destination}"></td>
+            <td style="padding: 1rem;" th:text="${pkg.price}"></td>
+            <td style="padding: 1rem;">
+                <a th:href="@{/admin/update-package(packageId=${pkg.id})}" class="package-card-button" style="margin-right: 1rem;">Update</a>
+                <a th:href="@{/delete-package(packageId=${pkg.id})}" class="package-card-button" style="background-color: var(--red-600);">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

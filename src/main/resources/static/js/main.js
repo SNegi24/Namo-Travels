@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- DATA ---
+   
     const flightsData = [
         { airline: "IndiGo", from: "Mumbai", to: "Delhi", time: "06:00 - 08:10", price: "4,500", logo: 'flight' },
         { airline: "Air India", from: "Mumbai", to: "Delhi", time: "09:30 - 11:45", price: "5,200", logo: 'flight' },
@@ -10,21 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
         { airline: "GoFirst", from: "Chennai", to: "Mumbai", time: "18:00 - 19:50", price: "4,200", logo: 'flight' },
     ];
 
-    // --- ELEMENTS ---
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
     const notification = document.getElementById('notification');
     const notificationMessage = document.getElementById('notification-message');
     const homeFlightSearchForm = document.getElementById('home-flight-search-form');
     const navLinks = document.querySelectorAll('.nav-link');
-    const flightsList = document.getElementById('flights-list'); // Get the flights list container
+    const flightsList = document.getElementById('flights-list'); 
 
-    // --- FUNCTIONS ---
-
-    /**
-     * Shows a custom notification message.
-     * @param {string} message The message to display.
-     */
+   
+    
     function showNotification(message) {
         if (!notification || !notificationMessage) return;
         notificationMessage.textContent = message;
@@ -35,9 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     }
 
-    /**
-     * Sets the active state for the current page's navigation link.
-     */
+   
     function setActiveNavLink() {
         const currentPage = window.location.pathname.split('/').pop();
         if (currentPage === '' || currentPage === 'index.html') {
@@ -52,10 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-    
-    /**
-     * Sets initial dates for date input fields.
-     */
+   
     function setInitialDates() {
         const today = new Date().toISOString().split('T')[0];
         const tomorrow = new Date();
@@ -76,9 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    /**
-     * Renders flight cards into the DOM.
-     */
+    
     function renderFlights(data = flightsData) {
         if (!flightsList) return;
         flightsList.innerHTML = '';
@@ -101,16 +89,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <p class="card-body"><strong>Time:</strong> ${f.time}</p>
                 </div>
-                <div class="card-footer">
-                    <p class="card-price">₹${f.price}</p>
-                    <button class="card-button">Book Now</button>
-                </div>
+				<div class="card-footer">
+				                <p class="card-price">₹${f.price}</p>
+				                <a href="/flights/booking" class="card-button">Book Now</a>
+				            </div>
             `;
             flightsList.appendChild(card);
         });
     }
 
-    // --- EVENT LISTENERS ---
+  
 
     if (mobileMenuButton) {
         mobileMenuButton.addEventListener('click', () => {
@@ -120,17 +108,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
 	if(homeFlightSearchForm) {
 	    homeFlightSearchForm.addEventListener('submit', (e) => {
-	        e.preventDefault(); // This stops the form from submitting in the default way.
-	        
-	        // This line opens the external website in a new tab.
+	        e.preventDefault(); 
 	        window.open('https://www.air.irctc.co.in/', '_blank');
 	    });
 	}
 
-    // --- INITIALIZATION ---
+    
     setInitialDates();
     setActiveNavLink();
-    renderFlights(); // Initial render of flights on page load
+    renderFlights(); 
     
     window.showNotification = showNotification;
 });

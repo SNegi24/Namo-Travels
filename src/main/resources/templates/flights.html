@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Flights - Namo Travels</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Available Flights</h2>
+                <div class="card-grid">
+                    <div th:each="flight : ${flights}" class="flight-card fade-in">
+                        <div class="flight-card-content">
+                            <div class="card-header">
+                                <div>
+                                    <p class="card-title" th:text="${flight.airline}"></p>
+                                    <p class="card-subtitle">
+                                        <span th:text="${flight.fromLocation}"></span> → <span th:text="${flight.toLocation}"></span>
+                                    </p>
+                                </div>
+                                <span class="material-icons card-icon">flight</span>
+                            </div>
+                            <p class="card-body"><strong>Time:</strong> <span th:text="${flight.departureTime}"></span></p>
+                        </div>
+                        <div class="card-footer">
+                            <p class="card-price" th:text="'₹' + ${#numbers.formatDecimal(flight.price, 0, 'COMMA', 0, 'POINT')}"></p>
+                            <a th:href="@{/flights/booking(flightId=${flight.id})}" class="card-button">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

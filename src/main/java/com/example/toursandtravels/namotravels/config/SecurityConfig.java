@@ -19,15 +19,21 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Add all public pages and resources here
                 .requestMatchers(
                     "/", "/index", "/login", "/signup", "/usersignup",
                     "/packages", "/hotels", "/trains", "/flights",
                     "/css/**", "/js/**", "/images/**", "/videos/**"
                 ).permitAll()
-                // Allow access to booking and account pages only if logged in
-                .requestMatchers("/booking", "/create-booking", "/my-account").authenticated()
-                .anyRequest().authenticated() // Any other request needs login
+                
+                .requestMatchers(
+                    "/booking", "/create-booking", "/my-account", 
+                    "/flights/booking", "/trains/booking", 
+                    "/my-account/bookings/delete/**"
+                ).authenticated()
+
+                .requestMatchers("/admin/**").hasRole("ADMIN") 
+                
+                .anyRequest().authenticated() 
             )
             .formLogin(form -> form
                 .loginPage("/login")
